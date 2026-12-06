@@ -11,6 +11,7 @@
     activeDeckId: "encuadre",
     slideIndex: 0,
     showNotes: true,
+    presViewMode: "pdf", // pdf | notes
     // Exams state
     examTab: "quiz", // quiz | open | defense
     quizFilter: "all",
@@ -488,24 +489,29 @@
     return `
       <div class="chapter-header">
         <span class="badge badge-amber">Material Oficial 2026</span>
-        <h1>Visor de Presentaciones CampusOps</h1>
-        <p class="lead">Revisa las 7 presentaciones de 2026 diapositiva por diapositiva, consulta las <strong>notas internas del docente</strong> o descarga el archivo <code>.pptx</code> original. Usa las flechas <code>←</code> y <code>→</code> de tu teclado.</p>
+        <h1>Visor de Presentaciones CampusOps (PDF + Notas)</h1>
+        <p class="lead">Visualiza las 7 presentaciones de 2026 directamente en <strong>PDF original</strong>, descárgalas o cambia al modo <strong>Texto + Notas del docente</strong> para repasar diapositiva por diapositiva con las flechas <code>←</code> y <code>→</code>.</p>
       </div>
 
       <div class="deck-grid">
         ${decks
           .map(
             (d) => `
-          <div class="card card-clickable" data-deck="${d.id}" style="${d.id === deck.id ? "border-color:var(--navy);background:var(--navy-soft);" : ""}">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="card card-clickable" data-deck="${d.id}" style="${d.id === deck.id ? "border-color:var(--primary);background:var(--secondary);" : ""}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <span class="badge">${esc(d.week)}</span>
-              <span style="font-size:12px;color:var(--ink-muted);">${d.slideCount} slides</span>
+              <span class="time-capsule">${d.slideCount} slides · PDF</span>
             </div>
-            <h3 style="font-size:15.5px;margin:8px 0 4px;">${esc(d.title)}</h3>
+            <h3 style="font-size:15px;margin:8px 0 4px;">${esc(d.title)}</h3>
             <p style="font-size:12.5px;">${esc(d.subtitle)}</p>
           </div>`
           )
           .join("")}
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn ${state.presViewMode === "pdf" ? "active" : ""}" data-pmode="pdf" type="button">Visor PDF original</button>
+        <button class="tab-btn ${state.presViewMode === "notes" ? "active" : ""}" data-pmode="notes" type="button">Texto + Notas del docente</button>
       </div>
 
       <div class="slide-stage">
@@ -514,37 +520,45 @@
             <strong>${esc(deck.week)} · ${esc(deck.title)}</strong>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm" id="btn-slide-prev" type="button" ${state.slideIndex === 0 ? "disabled" : ""}>← Anterior</button>
-            <button class="btn btn-sm btn-primary" id="btn-slide-next" type="button" ${state.slideIndex === deck.slides.length - 1 ? "disabled" : ""}>Siguiente →</button>
-            <button class="btn btn-sm" id="btn-toggle-notes" type="button">${state.showNotes ? "Ocultar notas" : "Mostrar notas"}</button>
-            <a class="btn btn-sm btn-amber" href="${esc(deck.file)}" download>${ico("download", true)} Descargar .pptx</a>
+            ${
+              state.presViewMode === "notes"
+                ? `<button class="btn btn-sm" id="btn-slide-prev" type="button" ${state.slideIndex === 0 ? "disabled" : ""}>← Anterior</button>
+                   <button class="btn btn-sm btn-primary" id="btn-slide-next" type="button" ${state.slideIndex === deck.slides.length - 1 ? "disabled" : ""}>Siguiente →</button>
+                   <button class="btn btn-sm" id="btn-toggle-notes" type="button">${state.showNotes ? "Ocultar notas" : "Mostrar notas"}</button>`
+                : `<a class="btn btn-sm" href="${esc(deck.file)}" target="_blank" rel="noopener">Abrir PDF en pestaña</a>`
+            }
+            <a class="btn btn-sm btn-primary" href="${esc(deck.file)}" download>${ico("download", true)} Descargar .pdf</a>
           </div>
         </div>
 
-        <div class="slide-canvas">
-          <div class="slide-counter">DIAPOSITIVA ${slide.number} DE ${deck.slides.length}</div>
-          <h2>${esc(slide.heading)}</h2>
-          <ul class="slide-lines">
-            ${slide.lines.map((l) => `<li>${esc(l)}</li>`).join("")}
-          </ul>
-        </div>
-
         ${
-          state.showNotes
-            ? `<div class="slide-notes">
-                <strong class="inline-label">${ico("note", true)} Notas del docente:</strong><br/>
-                ${slide.notes ? esc(slide.notes).replace(/\n/g, "<br/>") : "<em>Esta diapositiva no contiene notas adicionales del docente.</em>"}
+          state.presViewMode === "pdf"
+            ? `<div class="pdf-viewer-wrap">
+                <iframe class="pdf-frame" src="${esc(deck.file)}#view=FitH" title="${esc(deck.title)}"></iframe>
               </div>`
-            : ""
+            : `<div class="slide-canvas">
+                <div class="slide-counter">DIAPOSITIVA ${slide.number} DE ${deck.slides.length}</div>
+                <h2>${esc(slide.heading)}</h2>
+                <ul class="slide-lines">
+                  ${slide.lines.map((l) => `<li>${esc(l)}</li>`).join("")}
+                </ul>
+              </div>
+              ${
+                state.showNotes
+                  ? `<div class="slide-notes">
+                      <strong class="inline-label">${ico("note", true)} Notas del docente:</strong><br/>
+                      ${slide.notes ? esc(slide.notes).replace(/\n/g, "<br/>") : "<em>Esta diapositiva no contiene notas adicionales del docente.</em>"}
+                    </div>`
+                  : ""
+              }
+              <div class="slide-thumbs">
+                ${deck.slides
+                  .map(
+                    (s, i) => `<button class="thumb-btn ${i === state.slideIndex ? "active" : ""}" data-slide-idx="${i}" type="button">${s.number}</button>`
+                  )
+                  .join("")}
+              </div>`
         }
-
-        <div class="slide-thumbs">
-          ${deck.slides
-            .map(
-              (s, i) => `<button class="thumb-btn ${i === state.slideIndex ? "active" : ""}" data-slide-idx="${i}" type="button">${s.number}</button>`
-            )
-            .join("")}
-        </div>
       </div>
     `;
   }
@@ -927,6 +941,12 @@
     });
 
     // Presentations
+    document.querySelectorAll("[data-pmode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.presViewMode = btn.dataset.pmode;
+        renderContent();
+      });
+    });
     document.querySelectorAll("[data-deck]").forEach((el) => {
       el.addEventListener("click", () => {
         state.activeDeckId = el.dataset.deck;

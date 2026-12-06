@@ -728,6 +728,20 @@ h1, h2, h3, h4 {
   font-size: 13.5px;
 }
 .slide-canvas { padding: 32px 34px; min-height: 300px; background: var(--card); }
+.pdf-viewer-wrap {
+  background: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.pdf-frame {
+  width: 100%;
+  height: 640px;
+  border: none;
+  display: block;
+  background: var(--muted);
+}
+@media (max-width: 900px) {
+  .pdf-frame { height: 480px; }
+}
 .slide-counter {
   font-family: var(--font-mono);
   font-size: 11.5px;

@@ -4,7 +4,7 @@
         "week":  "Encuadre",
         "title":  "Encuadre 2026 — CampusOps",
         "subtitle":  "Proyecto integrador, stack, roadmap y evaluación",
-        "file":  "assets/pptx/encuadre-campusops-v3.pptx",
+        "file":  "assets/pdf/encuadre-campusops-v3.pdf",
         "slideCount":  26,
         "slides":  [
                        {
@@ -565,7 +565,7 @@
         "week":  "Semana 02",
         "title":  "Arquitectura móvil justificable",
         "subtitle":  "Capas, puertos, adaptadores, DI y ADR-001",
-        "file":  "assets/pptx/DMI_Semana_02_Arquitectura_Movil_Justificable_v2.pptx",
+        "file":  "assets/pdf/DMI_Semana_02_Arquitectura_Movil_Justificable_v2.pdf",
         "slideCount":  17,
         "slides":  [
                        {
@@ -951,7 +951,7 @@
         "week":  "Semana 03",
         "title":  "Integración continua y modelo de amenazas",
         "subtitle":  "GitHub Actions, mínimo privilegio y Threat Model",
-        "file":  "assets/pptx/Semana_3_CI_Amenazas_CampusOps.pptx",
+        "file":  "assets/pdf/Semana_3_CI_Amenazas_CampusOps.pdf",
         "slideCount":  16,
         "slides":  [
                        {
@@ -1281,7 +1281,7 @@
         "week":  "Semana 04",
         "title":  "Seguridad y privacidad en CampusOps",
         "subtitle":  "Storage seguro, sanitización recursiva y pruebas negativas",
-        "file":  "assets/pptx/semana_4_seguridad_privacidad.pptx",
+        "file":  "assets/pdf/semana_4_seguridad_privacidad.pdf",
         "slideCount":  15,
         "slides":  [
                        {
@@ -1611,7 +1611,7 @@
         "week":  "Semana 05",
         "title":  "Cliente cloud gobernado por contrato",
         "subtitle":  "DTO vs dominio, parseRemoteResource y matriz de fallas",
-        "file":  "assets/pptx/DMI_Semana_5_Cliente_Cloud_Contrato.pptx",
+        "file":  "assets/pdf/DMI_Semana_5_Cliente_Cloud_Contrato.pdf",
         "slideCount":  14,
         "slides":  [
                        {
@@ -1901,7 +1901,7 @@
         "week":  "Semana 06",
         "title":  "Sesión segura",
         "subtitle":  "Máquina de estados, 401 vs 403, single-flight refresh y logout",
-        "file":  "assets/pptx/DMI_Semana_6_Sesion_Segura.pptx",
+        "file":  "assets/pdf/DMI_Semana_6_Sesion_Segura.pdf",
         "slideCount":  14,
         "slides":  [
                        {
@@ -2214,7 +2214,7 @@
         "week":  "Semana 09",
         "title":  "Integración resiliente con APIs de terceros",
         "subtitle":  "Validación, 429/Retry-After, backoff+jitter, fallback e idempotencia",
-        "file":  "assets/pptx/DMI_Semana_09_Integracion_Resiliente.pptx",
+        "file":  "assets/pdf/DMI_Semana_09_Integracion_Resiliente.pdf",
         "slideCount":  12,
         "slides":  [
                        {
