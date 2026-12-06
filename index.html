@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMI 2026 — Súper Guía Interactiva de Estudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">UTT · DMI 2026</div>
+        <div class="brand-title">Guía Maestra DMI</div>
+        <p class="brand-sub">CampusOps · AI-SupEng · AWS</p>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Estudio</div>
+        <div class="nav-list" id="nav-main"></div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Práctica y Recursos</div>
+        <div class="nav-list" id="nav-tools"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-row">
+            <span>Progreso de lectura</span>
+            <span id="sidebar-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn btn-sm" id="btn-theme" type="button"></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btn-menu" type="button" aria-label="Abrir menú">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <button class="search-trigger" id="btn-open-search" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Buscar tema, término o slide...</span>
+            <span class="search-kbd">Ctrl K</span>
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-primary" id="btn-quick-quiz" type="button">Hacer Simulacro</button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="app-content"></main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-box" role="dialog" aria-label="Buscador global">
+      <input class="modal-input" id="global-search-input" type="text" placeholder="Escribe un concepto (ej. single-flight, 409, Zod, NAT Gateway, R5)..." />
+      <div class="modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="data/guide.js"></script>
+  <script src="data/presentations.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
